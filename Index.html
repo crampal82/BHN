@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BHN Tester Calculator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .calculator {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            padding: 30px;
+            max-width: 500px;
+            width: 100%;
+            margin: 20px;
+        }
+        .input-field {
+            margin-bottom: 20px;
+        }
+        .btn-load {
+            padding: 12px 24px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            margin: 10px 5px 0;
+        }
+        .btn-3000 {
+            background: #4CAF50;
+            color: white;
+        }
+        .btn-3000:hover {
+            background: #388E3C;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 10px rgba(0,144,32,0.3);
+        }
+        .btn-750 {
+            background: #FF9800;
+            color: white;
+        }
+        .btn-750:hover {
+            background: #F57C00;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 10px rgba(245,124,0,0.3);
+        }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            background: #f5f5f5;
+            color: #333;
+            font-size: 18px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="calculator">
+      <h3 class="text-2xl font-bold text-center mb-6 text-gray-800">AVTEC</h3>
+        <h1 class="text-2xl font-bold text-center mb-6 text-gray-800">Brinell Hardness Number (BHN) Tester</h1>
+      
+        <p class="text-sm text-gray-600 mb-4 text-center">
+            Enter the indenter diameter (D) in mm, impression diameter (d) in mm, and select the load to calculate BHN.
+        </p>
+        <div class="input-field">
+            <label for="indenterDia" class="block text-sm font-medium text-gray-700 mb-1">Indenter Diameter (D) in mm:</label>
+            <input type="number" id="indenterDia" step="0.01" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+        </div>
+        <div class="input-field">
+            <label for="impressionDia" class="block text-sm font-medium text-gray-700 mb-1">Impression Diameter (d) in mm:</label>
+            <input type="number" id="impressionDia" step="0.01" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+        </div>
+        <div class="text-center">
+            <button class="btn-load btn-3000" onclick="calculateBHN(3000)">Calculate with 3000kg Load</button>
+            <button class="btn-load btn-750" onclick="calculateBHN(750)">Calculate with 750kg Load</button>
+        </div>
+        <div id="result" class="result hidden">
+            BHN: <span id="bhnValue"></span>
+        </div>
+    </div>
+
+    <script>
+        function calculateBHN(load) {
+            const D = parseFloat(document.getElementById('indenterDia').value);
+            const d = parseFloat(document.getElementById('impressionDia').value);
+            const resultDiv = document.getElementById('result');
+            const bhnValue = document.getElementById('bhnValue');
+
+            if (!D || !d || D <= 0 || d <= 0 || d >= D) {
+                alert('Please enter valid positive numbers for diameters, and ensure impression diameter is less than indenter diameter.');
+                return;
+            }
+
+            // BHN = (2 * F) / (π * D * (D - √(D² - d²)))
+            const F = load;
+            const pi = Math.PI;
+            const sqrtPart = Math.sqrt(D * D - d * d);
+            const denominator = pi * D * (D - sqrtPart);
+            const bhn = (2 * F) / denominator;
+
+            if (isNaN(bhn) || !isFinite(bhn)) {
+                alert('Invalid calculation. Check your inputs.');
+                return;
+            }
+
+            bhnValue.textContent = bhn.toFixed(2);
+            resultDiv.classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
+</content>
+</create_file>
